@@ -1,4 +1,4 @@
-import type { CreatePostPayload } from '@/src/features/admin/types/client';
+import type { CreatePostPayload, UpdatePostPayload } from '@/src/features/admin/types/client';
 import type { ApiPostStatus, ClientPost } from '@/src/features/client/types/post';
 import { api } from '@/src/services/api';
 import { resolveImageUrl } from '@/src/utils/resolveImageUrl';
@@ -51,3 +51,12 @@ export const updatePost = async (
   const { data } = await api.patch<PostApiRecord>(`/post/${postId}`, body);
   return mapPostRecord(data);
 };
+
+export const adminPatchPost = async (postId: string, body: UpdatePostPayload): Promise<ClientPost> => {
+  const { data } = await api.patch<PostApiRecord>(`/post/${postId}`, body);
+  return mapPostRecord(data);
+}
+
+export const deletePost = async (postId: string): Promise<void> => {
+  await api.delete(`/post/${postId}`);
+}

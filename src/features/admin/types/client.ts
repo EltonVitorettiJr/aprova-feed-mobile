@@ -11,3 +11,12 @@ export type CreatePostPayload = {
   caption: string;
   scheduled_date: string;
 };
+
+export type UpdatePostPayload = {
+  clientId?: string;
+  video_script?: string;
+  image_urls?: string[];
+  caption?: string;
+  scheduled_date?: string;
+  status: "APPROVED" | "PENDING" | "ADJUSTMENT_NEEDED";
+};

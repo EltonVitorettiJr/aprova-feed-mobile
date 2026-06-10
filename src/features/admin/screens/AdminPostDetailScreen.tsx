@@ -2,7 +2,9 @@ import { router, useLocalSearchParams } from 'expo-router';
 import React, { useCallback, useMemo } from 'react';
 import {
   ActivityIndicator,
+  Alert,
   Image,
+  Pressable,
   ScrollView,
   StatusBar,
   Text,
@@ -20,6 +22,9 @@ import { buildPostTimeline } from '@/src/utils/buildPostTimeline';
 import { mapPostStatusLabel } from '@/src/utils/postPresentation';
 import { colors } from '@/src/styles/colors';
 import { getApiErrorMessage } from '@/src/utils/getApiErrorMessage';
+import { Feather } from '@expo/vector-icons';
+import { deletePost } from '@/src/services/postService';
+import { toast } from '@/src/components/toast';
 
 export const AdminPostDetailScreen: React.FC = () => {
   const insets = useSafeAreaInsets();
@@ -31,6 +36,34 @@ export const AdminPostDetailScreen: React.FC = () => {
   const handleBack = useCallback(() => {
     router.back();
   }, []);
+
+  const handleDelete = useCallback(() => {
+  Alert.alert(
+    'Excluir Post',
+    'Tem certeza que deseja excluir este post? Esta ação não pode ser desfeita.',
+    [
+      { text: 'Cancelar', style: 'cancel' },
+      { 
+        text: 'Excluir', 
+        style: 'destructive', 
+        onPress: async () => {
+          await deletePost(postId);
+
+          toast.success('Post excluído com sucesso!');
+
+          router.back();
+        } 
+      }
+    ]
+  );
+}, [postId]);
+
+  const handleEdit = useCallback(() => {
+    router.push({
+      pathname: '/(tabs)/edit/[id]',
+      params: { id: postId }
+    });
+  }, [postId]);
 
   const clientName = useMemo(() => {
     if (!post?.clientId || !clients) return undefined;
@@ -80,7 +113,17 @@ export const AdminPostDetailScreen: React.FC = () => {
   return (
     <View className="flex-1 bg-admin-background">
       <StatusBar barStyle="light-content" backgroundColor={colors.headerBackground} />
-      <AdminScreenHeader title={adminCopy.postDetail.title} onBackPress={handleBack} />
+      <View className="relative justify-end">
+        <AdminScreenHeader title={adminCopy.postDetail.title} onBackPress={handleBack} />
+        
+        <Pressable 
+          onPress={handleDelete} 
+          hitSlop={15}
+          className="absolute right-5 bottom-4" 
+        >
+          <Feather name="trash-2" size={24} color="#D32F2F" />
+        </Pressable>
+      </View>
 
       <ScrollView
         className="flex-1 px-5"
@@ -104,8 +147,18 @@ export const AdminPostDetailScreen: React.FC = () => {
               {adminCopy.postDetail.clientLabel}: {clientName}
             </Text>
           ) : null}
-          <View className="mt-3 self-start rounded-full bg-admin-background px-3 py-1">
-            <Text className="text-xs font-semibold text-admin-text">{statusLabel}</Text>
+          <View className="relative justify-end">
+            <View className="mt-3 self-start rounded-full bg-admin-background px-3 py-1">
+              <Text className="text-xs font-semibold text-admin-text">{statusLabel}</Text>
+            </View>
+
+            <Pressable 
+              onPress={handleEdit} 
+              hitSlop={15}
+              className="absolute right-5 bottom-3"
+            >
+              <Feather name="edit" size={24} color="#7a9482" />
+            </Pressable>
           </View>
         </View>
 
