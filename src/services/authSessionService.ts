@@ -81,3 +81,15 @@ export const clearAuthSession = async (): Promise<void> => {
   await Promise.all([safeDelete(TOKEN_KEY), safeDelete(USER_KEY)]);
   setApiAuthToken(null);
 };
+
+export const signInWithGoogle = async (email: string, name: string, avatarUrl: string): Promise<AuthResponse> => {
+  const { data } = await api.post<AuthResponse>('/google-login', { email, name, avatarUrl });
+
+  await setSecureItem(TOKEN_KEY, data.token);
+
+  await persistAuthUser(data.user);
+
+  setApiAuthToken(data.token);
+
+  return data;
+};

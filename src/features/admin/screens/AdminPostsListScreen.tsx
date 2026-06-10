@@ -1,4 +1,4 @@
-import { router, useLocalSearchParams } from 'expo-router';
+import { router, useFocusEffect, useLocalSearchParams } from 'expo-router';
 import React, { useCallback } from 'react';
 import {
   ActivityIndicator,
@@ -45,11 +45,22 @@ export const AdminPostsListScreen: React.FC = () => {
   const insets = useSafeAreaInsets();
   const { status: statusSlug } = useLocalSearchParams<{ status: string }>();
   const filterSlug = isAdminPostFilterSlug(statusSlug ?? '') ? statusSlug : 'pending';
+
+  if (!isAdminPostFilterSlug(filterSlug)) {
+    return <Text>Filtro de postagem inválido.</Text>; 
+  }
+
   const apiStatus = ADMIN_FILTER_TO_STATUS[filterSlug];
   const copy = LIST_COPY[filterSlug];
 
   const { data: posts, isLoading, isError, error, isRefetching, refetch } =
     useAdminPostsByStatus(apiStatus);
+
+  useFocusEffect(
+    useCallback(() => {
+      refetch();
+    }, [refetch])
+  );
 
   const handleBack = useCallback(() => {
     router.back();

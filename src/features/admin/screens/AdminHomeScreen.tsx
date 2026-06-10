@@ -1,4 +1,4 @@
-import { router } from 'expo-router';
+import { router, useFocusEffect } from 'expo-router';
 import React, { useCallback } from 'react';
 import {
   ActivityIndicator,
@@ -25,6 +25,12 @@ export const AdminHomeScreen: React.FC = () => {
   const { height: windowHeight } = useWindowDimensions();
   const summarySectionHeight = windowHeight * 0.5;
   const { data, isLoading, isError, error, isRefetching, refetch } = useAdminDashboard();
+
+  useFocusEffect(
+    useCallback(() => {
+      refetch();
+    }, [refetch])
+  );
 
   const handleRefresh = useCallback(() => {
     refetch();

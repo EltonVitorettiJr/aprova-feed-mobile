@@ -23,7 +23,11 @@
       },
       "usesCleartextTraffic": true,
       "edgeToEdgeEnabled": true,
-      "predictiveBackGestureEnabled": false
+      "predictiveBackGestureEnabled": false,
+      "permissions": [
+        "android.permission.RECORD_AUDIO"
+      ],
+      "package": "com.anonymous.aprovafeed"
     },
     "web": {
       "bundler": "metro",
@@ -31,8 +35,10 @@
       "favicon": "./assets/images/favicon.png"
     },
     "plugins": [
+      "expo-dev-client",
       "expo-router",
       "@react-native-community/datetimepicker",
+      "@react-native-google-signin/google-signin",
       [
         "expo-image-picker",
         {

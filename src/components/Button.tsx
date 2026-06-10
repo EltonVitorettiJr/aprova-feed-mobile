@@ -10,6 +10,7 @@ type ButtonProps = {
   disabled?: boolean;
   loading?: boolean;
   className?: string;
+  children?: React.ReactNode;
 };
 
 export const Button: React.FC<ButtonProps> = ({
@@ -18,6 +19,7 @@ export const Button: React.FC<ButtonProps> = ({
   disabled = false,
   loading = false,
   className,
+  children,
 }) => {
   const isDisabled = disabled || loading;
 
@@ -33,6 +35,7 @@ export const Button: React.FC<ButtonProps> = ({
       accessibilityRole="button"
       accessibilityLabel={label}
     >
+      {children}
       {loading ? (
         <ActivityIndicator color={colors.textOnDark} />
       ) : (
