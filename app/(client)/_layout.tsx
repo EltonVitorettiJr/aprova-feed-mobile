@@ -6,6 +6,7 @@ import { ClientBottomTabBar } from '@/src/features/client/components/ClientBotto
 export default function ClientLayout() {
   return (
     <Tabs
+      // @ts-expect-error Conflito de tipagem de cor entre Expo Router e React Navigation
       tabBar={(props) => <ClientBottomTabBar {...props} />}
       screenOptions={{
         headerShown: false,

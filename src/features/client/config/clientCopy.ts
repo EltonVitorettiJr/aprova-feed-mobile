@@ -36,6 +36,10 @@ export const clientCopy = {
     title: 'Posts a aprovar',
     empty: 'Nenhum post aguardando sua aprovação.',
   },
+  adjustmentList: {
+    title: 'Pedidos de ajuste',
+    empty: 'Nenhum pedido de ajuste encontrado.',
+  },
   postDetail: {
     title: 'Visualizar post',
     backAccessibility: 'Voltar',

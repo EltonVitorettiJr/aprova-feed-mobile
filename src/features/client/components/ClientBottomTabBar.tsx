@@ -22,11 +22,11 @@ const TAB_META: Record<
 
 const HIDDEN_ROUTES = new Set(['pending', 'post', 'logout']);
 
-export const ClientBottomTabBar: React.FC<BottomTabBarProps> = ({
-  state,
-  descriptors,
-  navigation,
-}) => {
+export const ClientBottomTabBar = ({ 
+  state, 
+  descriptors, 
+  navigation 
+}: BottomTabBarProps) => {
   const insets = useSafeAreaInsets();
   const { data: user } = useAuthUser();
   const focusedRoute = state.routes[state.index];
@@ -119,6 +119,7 @@ const styles = StyleSheet.create({
   },
   iconPillActive: {
     backgroundColor: '#C5E3F6',
+    borderRadius: 10,
   },
   profileInitials: {
     fontSize: 14,

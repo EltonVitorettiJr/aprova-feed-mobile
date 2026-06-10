@@ -129,6 +129,7 @@ const styles = StyleSheet.create({
   },
   iconPillActive: {
     backgroundColor: '#C5E3F6',
+    borderRadius: 10,
   },
   profileInitials: {
     fontSize: 14,
