@@ -22,7 +22,7 @@ import { getApiErrorMessage } from '@/src/utils/getApiErrorMessage';
 export const ClientHomeScreen: React.FC = () => {
   const insets = useSafeAreaInsets();
   const { height: windowHeight } = useWindowDimensions();
-  const summarySectionHeight = windowHeight * 0.5;
+  const summarySectionHeight = windowHeight * 0.3;
   const { data, isLoading, isError, error, isRefetching, refetch } = useClientDashboard();
 
   const handleRefresh = useCallback(() => {
@@ -35,6 +35,10 @@ export const ClientHomeScreen: React.FC = () => {
 
   const handlePendingPress = useCallback(() => {
     router.push('/(client)/pending');
+  }, []);
+
+  const handleAdjustmentsPress = useCallback(() => {
+    router.push('/(client)/adjustment');
   }, []);
 
   if (isLoading) {
@@ -70,7 +74,7 @@ export const ClientHomeScreen: React.FC = () => {
         className="mt-10 flex-row gap-3 px-5 pb-4"
         style={{ height: summarySectionHeight }}
       >
-        <View className="flex-1 gap-3">
+        <View className="flex-1 flex-row gap-3">
           <View className="flex-1">
             <SummaryStatCard
               title={clientCopy.summary.pending}
@@ -84,14 +88,9 @@ export const ClientHomeScreen: React.FC = () => {
             <SummaryStatCard
               title={clientCopy.summary.adjustments}
               subtitle={summary.adjustments.subtitle}
+              onPress={handleAdjustmentsPress}
             />
           </View>
-        </View>
-        <View className="flex-1">
-          <SummaryStatCard
-            title={clientCopy.summary.approved}
-            subtitle={summary.approved.subtitle}
-          />
         </View>
       </View>
 
